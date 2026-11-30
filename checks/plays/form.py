@@ -14,6 +14,7 @@ SPDX-License-Identifier: Apache-2.0
 SENT_CELL = 2  # the cell that shows `sent` (0 is the Markdown cell)
 TOAST_SECONDS = 15
 MARKED = "Look at the marked fields."
+KEY_DELAY_MS = 60  # WHY: keys with no pause scrambled the masked phone on a slow CI machine ("+1 (535) 501-0200")
 CLEARED = ["Ada Lovelace", "ada@example.com", "8 letters or more", "+1 (555) 010-2030", "30"]  # by their placeholders
 
 
@@ -21,7 +22,7 @@ def type_into(app, placeholder, text):
     """Clicks the field of this placeholder and types the text key by key, as a person does (the phone field writes
     its own marks around the digits)."""
     app.click_element(app.frame.get_by_placeholder(placeholder, exact=True))
-    app.notebook.page.keyboard.type(text)
+    app.notebook.page.keyboard.type(text, delay=KEY_DELAY_MS)
 
 
 def cell_output(notebook, index):
