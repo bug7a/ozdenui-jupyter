@@ -55,7 +55,12 @@ def play(notebook):
     app.click_text("Send")
     app.wait_text("Sent.")
     for value in ("Ada Lovelace", "ada@example.com", "17 letters", "+1 (555) 010-2030", "36", "Data with pandas"):
-        app.wait_text(value)
+        try:
+            app.wait_text(value)
+        except Exception as error:
+            # WHY: a timeout alone did not say which value of the summary was missing (the first CI run)
+            shown = app.frame.evaluate("() => document.body.innerText")
+            raise AssertionError(f"the summary has no {value!r}; the app shows: {shown!r}") from error
     notebook.run_cell(SENT_CELL)
     shown = cell_output(notebook, SENT_CELL)
     if "Ada Lovelace" not in shown or "Data with pandas" not in shown:
