@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>OzdenUI for Jupyter – Modern apps in a notebook cell, in plain Python</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OzdenUI for Jupyter shows an app in the output of a notebook cell: boxes, texts, buttons, tables, charts and the ready components of basic.js, written in plain Python. No JavaScript, no HTML, no CSS.">
+    <meta name="keywords" content="ozdenui-jupyter, OzdenUI, basic.js, Jupyter, JupyterLab, notebook, anywidget, Python UI library, widgets, no HTML, no CSS">
+    <meta name="author" content="Buğra Özden">
+    <meta name="theme-color" content="#14100D">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- LANGUAGES: The same page in English (https://bug7a.github.io/ozdenui-jupyter/) and in Turkish (?lang=tr).
+         canonical is added by js/site.js: it is different for each language. -->
+    <link rel="alternate" hreflang="en" href="https://bug7a.github.io/ozdenui-jupyter/">
+    <link rel="alternate" hreflang="tr" href="https://bug7a.github.io/ozdenui-jupyter/?lang=tr">
+    <link rel="alternate" hreflang="x-default" href="https://bug7a.github.io/ozdenui-jupyter/">
+
+    <!-- SEO: The page has two languages at the same address: ?lang=tr / ?lang=en (js/site.js, the default one has no ?lang).
+         The published address is CONFIG.siteURL (js/config.js): js/site.js adds canonical, hreflang and og:url with it.
+         It is "" here; _make-repo.sh of the package writes it into the copy it publishes (docs/).
+         The address is also written below (hreflang, og:url, og:image): link previews do not run JavaScript.
+         The <noscript> part and the JSON-LD are made from js/texts.js: keep them the same when the texts change. -->
+
+    <!-- SOCIAL (link preview) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OzdenUI">
+    <meta property="og:title" content="OzdenUI for Jupyter – Modern apps in a notebook cell, in plain Python">
+    <meta property="og:description" content="OzdenUI for Jupyter shows an app in the output of a notebook cell: boxes, texts, buttons, tables, charts and the ready components of basic.js, written in plain Python. No JavaScript, no HTML, no CSS.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta property="og:url" content="https://bug7a.github.io/ozdenui-jupyter/">
+    <meta property="og:image" content="https://bug7a.github.io/ozdenui-jupyter/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="OzdenUI for Jupyter – Modern apps in a notebook cell, in plain Python">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- STRUCTURED DATA (schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "OzdenUI for Jupyter",
+        "description": "OzdenUI for Jupyter shows an app in the output of a notebook cell: boxes, texts, buttons, tables, charts and the ready components of basic.js, written in plain Python. No JavaScript, no HTML, no CSS.",
+        "programmingLanguage": "Python",
+        "runtimePlatform": "Python 3.9+, JupyterLab, Jupyter Notebook 7",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "isAccessibleForFree": true,
+        "inLanguage": [
+            "en",
+            "tr"
+        ],
+        "keywords": "Jupyter, JupyterLab, notebook, anywidget, Python UI, basic.js",
+        "author": {
+            "@type": "Person",
+            "name": "Buğra Özden",
+            "url": "https://bug7a.github.io/",
+            "sameAs": [
+                "https://github.com/bug7a/",
+                "https://www.linkedin.com/in/bugra-ozden/"
+            ]
+        }
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><!-- The nasturtium of the logo of OzdenUI FOR JUPYTER -->
+
+    <!-- LIBRARY FILES (the basic folder of the repository; _make-standalone.sh makes a copy that works alone) -->
+    <link rel="preload" href="basic/font/open-sans/OpenSans-Regular.ttf" as="font" crossorigin="anonymous">
+    <link rel="preload" href="basic/font/open-sans/OpenSans-Bold.ttf" as="font" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="basic/basic.min.css">
+    <script src="basic/basic.min.js" type="text/javascript" charset="utf-8"></script>
+    <script src="basic/scroll-bar.min.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- COMPONENT FILES -->
+    <script src="comp/components.min.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- SITE FILES -->
+    <script src="js/config.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/texts.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/samples.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/image-sizes.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/example-pictures.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/theme.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/code-highlight.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/shots.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/header.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- SECTION FILES -->
+    <script src="js/sections/hero.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/code.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/why.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/components.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/own.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/dialogs.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/examples.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/fit.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/start.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/family.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/footer.js" type="text/javascript" charset="utf-8"></script>
+
+    <script src="js/site.js" type="text/javascript" charset="utf-8"></script>
+
+    <!--
+
+    /* Bismillah */
+
+    index.htm - the site of OzdenUI for Jupyter
+    - The page of the Python package ozdenui-jupyter (../ozdenui-jupyter): a copy of the site of OzdenUI for Python
+      (../webpage-python), made true for Jupyter.
+    - The whole page is drawn with basic.js. The Python code is shown, not run; the pictures are real apps in a real
+      JupyterLab (tools/make_images.py makes them from the example notebooks).
+    - Texts: js/texts.js  |  Code: js/samples.js  |  Settings: js/config.js  |  Colors: js/theme.js
+    - Pictures: js/example-pictures.js (which are shown) and js/image-sizes.js (which are made)
+    - The flow of the page: js/site.js -> SiteApp.build()
+
+    Started Date: November 2026
+    Webpage: https://bug7a.github.io/ozdenui-jupyter/
+
+    Copyright 2026 Bugra Ozden <bugra.ozden@gmail.com> (https://bug7a.github.io/)
+    Licensed under the Apache License, Version 2.0
+    SPDX-License-Identifier: Apache-2.0
+
+    -->
+
+    <style>
+
+        /* The text shown when JavaScript is off */
+        .noscript-box {
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            height: 100%;
+            overflow: auto; /* WHY: basic.css turns off the scrolling of <body>. */
+            width: 100%;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            font-family: opensans;
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(0, 0, 0, 0.82);
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <noscript>
+        <div class="noscript-box">
+            <div style="max-width: 760px; margin: 0 auto; text-align: left;">
+                <p><a href="?lang=tr" hreflang="tr" lang="tr" style="color: inherit;">Türkçe</a></p>
+                <h1>Modern apps in a notebook cell, in&nbsp;plain Python</h1>
+                <p>Write the app in Python: boxes, texts, buttons, tables and charts appear in the output of the cell and keep working while you go on with the notebook. Only Python: no JavaScript, no HTML, no CSS.</p>
+                <p>v0.1.0 · experimental · Python 3.9+ · tried in JupyterLab 4.5 and Notebook 7.5 · 53 components with a Python class · all 88 of basic.js by name · the classes of OzdenUI for Python · Apache 2.0</p>
+                <p><a href="handbook/" style="color: inherit;">The handbook</a>: from the first app to a component of your own, in English and Turkish.</p>
+                <h2>A counter in one cell</h2>
+                <p>Groups place the objects for you, and a function given to a button runs in Python, in the kernel, when it is clicked.</p>
+                <ul>
+                    <li><b>with blocks.</b> The objects of a with block go into its group: the shape of the code is the shape of the app.</li>
+                    <li><b>Values in Python.</b> count.text is read in Python, with no question to the page. Setting it changes the app at once.</li>
+                    <li><b>The app goes on.</b> Its events and timers run after the cell. A later cell can read its values and change it; running its cell again makes it again.</li>
+                </ul>
+                <h2>One package, its own frame, easy to read</h2>
+                <ul>
+                    <li><b>One package.</b> basic.js and its components come inside, and anywidget shows the app. A component goes to the page only when the app uses it, so a far kernel sends little.</li>
+                    <li><b>An app in its own frame.</b> Each app is a page of its own in the output of its cell: basic.js has the whole page, and the notebook around it stays as it is.</li>
+                    <li><b>Code that reads like the app.</b> with blocks for groups, the names of basic.js, values read back without asking the page. What the app prints goes under it; an error names your cell and line.</li>
+                    <li><b>Components ready.</b> 53 components have a Python class: buttons, fields, lists, a table, a chart, dialogs. All 88 of basic.js work with Component().</li>
+                </ul>
+                <h2>Ready components, Python classes</h2>
+                <p>SmartButton, TextField, EmailField, PasswordField, NumberField, UrlField, PhoneField, CurrencyField, TextAreaField, TagInput, SearchInput, CheckBox, Toggle, RadioButton, SelectBox, Slider, RangeSlider, SliderField, Stepper, DatePicker, TimePicker, ColorPicker, FilePicker, ProgressBar, StepBar, LoadingScreen, Canvas, ItemList, SortableList, SmartTable, DataTable, TreeView, Tabs, Accordion, SidePanel, ScrollArea, GridGroup, GraphBox, LogView, ImageView, MarkdownView, JsonView, JsonEditor, ChatView, WebView, MenuBar, ToolBar, ContextMenu, StatusBar, Splitter, CodeEditor, Tooltip, Dialog and Toast. Each one takes its params in snake_case and a Python function for a callback. theme="auto" takes the theme of the notebook.</p>
+                <h2>A component of your own, in plain Python</h2>
+                <p>A class that makes its objects in a with block is a component: use it again and again, change it with its methods, keep it in a .py file next to the notebook. No JavaScript is needed.</p>
+                <h2>A dialog that returns its answer</h2>
+                <p>Dialog.confirm() waits for the answer and returns it, like input(), in the functions of the app (a click, a timer, a background job). The app keeps working meanwhile.</p>
+                <h2>Twenty example notebooks</h2>
+                <p>Counter, Greeting, To do, A sign-up form, Calculator, Dialogs, Files of the kernel, Upload a CSV, A long cell, Gallery, A DataFrame, Charts, Plot explorer, A dashboard, A chat, Documents, The minimal look, A game, Photos and Paint, in the examples folder of the source. Each one is checked in a real JupyterLab.</p>
+                <h2>Where it fits</h2>
+                <p>A good choice for a small app over your data, for teaching Python with something to see and to click, and for a dashboard in a notebook. For a window of its own on the desktop, OzdenUI for Python has the same classes; for a web application for many users, a web framework is better.</p>
+                <h2>Files: two computers</h2>
+                <p>FilePicker brings the files of the person to the kernel; open_file(), save_file() and choose_folder() show the files of the kernel in a dialog of the app; download() gives a file to the browser.</p>
+                <h2>Three steps</h2>
+                <ol>
+                    <li><b>Install.</b> Not on PyPI yet. Until then, install it from its source folder, in a virtual environment, with JupyterLab. It brings anywidget, which shows the app in the output of a cell.</li>
+                    <li><b>Write start(page) in a cell.</b> Make the objects of the app in it. The last line of the cell, App(start), shows the app.</li>
+                    <li><b>Run the cell.</b> The app appears under the cell and goes on working.</li>
+                </ol>
+                <p>OzdenUI for Jupyter is open source under the Apache 2.0 license. This page is built with <a href="https://bug7a.github.io/basic.js/" style="color: inherit;">basic.js</a>. Developed with the help of Claude Code (Anthropic). © 2020–2026 Buğra Özden.</p>
+            </div>
+        </div>
+    </noscript>
+
+</body>
+
+</html>

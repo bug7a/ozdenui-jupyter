@@ -1,0 +1,21 @@
+date,region,product,units,amount
+2026-10-01,North,Notebook,12,54.00
+2026-10-01,South,Pen set,8,63.20
+2026-10-02,East,Desk lamp,3,89.70
+2026-10-02,West,Backpack,5,174.50
+2026-10-03,North,Water bottle,14,97.30
+2026-10-03, South ,Notebook,9,40.50
+2026-10-04,East,Pen set,6,47.40
+2026-10-04,West,Desk lamp,2,59.80
+2026-10-04,West,Desk lamp,2,59.80
+2026-10-05,North,Backpack,4,139.60
+2026-10-05,South,Water bottle,,
+2026-10-06,East,Notebook,15,67.50
+2026-10-06,West,Pen set,10,79.00
+2026-10-07,North,Desk lamp,4,119.60
+2026-10-07,South,Backpack,3,104.70
+2026-10-08,East,Water bottle,11,76.45
+2026-10-08,West,Notebook,7,31.50
+2026-10-09,North,Pen set,9,71.10
+2026-10-09, East,Backpack,6,209.40
+2026-10-10,South,Desk lamp,5,149.50

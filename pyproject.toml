@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ozdenui-jupyter"
+version = "0.1.0"
+description = "Modern apps in the output of a notebook cell, in plain Python: the objects and components of basic.js. Only Python, no JavaScript or HTML"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Bugra Ozden" }]
+keywords = ["jupyter", "notebook", "widgets", "ui", "anywidget", "basic.js", "jupyterlab", "colab", "beginner"]
+dependencies = ["anywidget>=0.9"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Jupyter",
+    "Framework :: Jupyter :: JupyterLab",
+    "Framework :: Jupyter :: JupyterLab :: 4",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: User Interfaces",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+
+[project.urls]
+Homepage = "https://bug7a.github.io/ozdenui-jupyter/"
+Documentation = "https://bug7a.github.io/ozdenui-jupyter/handbook/"
+Repository = "https://github.com/bug7a/ozdenui-jupyter"
+Issues = "https://github.com/bug7a/ozdenui-jupyter/issues"
+
+# WHY packages.find: the folders of web/ look like packages to setuptools; listing them as packages with their own
+#     data files keeps the build clear (without it: "Package would be ignored" warnings, though the files went in).
+[tool.setuptools.packages.find]
+include = ["ozdenui_jupyter", "ozdenui_jupyter.*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"ozdenui_jupyter" = ["py.typed", "*.pyi", "AGENTS.md", "_copied_from.txt"]  # the stubs; AGENTS.md: python -m ozdenui_jupyter agents
+"ozdenui_jupyter.web" = ["*.js", "*.css"]
+"ozdenui_jupyter.web.basic" = ["*.js", "*.css", "LICENSE"]
+"ozdenui_jupyter.web.basic.font" = ["open-sans/*"]
+"ozdenui_jupyter.web.comp" = ["*.js", "*/*"]

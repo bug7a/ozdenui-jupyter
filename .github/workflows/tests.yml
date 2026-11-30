@@ -1,0 +1,62 @@
+# Every push: the tests without a browser on Windows, macOS and Linux, with the oldest Python the package takes and a
+# new one; then, on Linux, every example notebook in a real JupyterLab with a hidden Chromium, played as a person would,
+# light and dark.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.13"]  # the oldest (the Python of macOS) and a new one
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . pytest pandas numpy matplotlib pillow
+      - name: The tests without a browser
+        run: python -m pytest tests
+
+  notebooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        id: install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . jupyterlab notebook playwright pandas numpy matplotlib pillow
+          python -m playwright install --with-deps chromium
+      - name: Every example notebook in JupyterLab
+        env:
+          CHECK_BROWSER: chromium
+        run: python checks/run_all.py
+      # WHY also after a failure of the light run: one run shows what fails in both themes
+      - name: Every example notebook in JupyterLab Dark
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        env:
+          CHECK_BROWSER: chromium
+        run: python checks/run_all.py --dark
+      - name: The pictures of the apps
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures-notebooks
+          path: pictures
+          if-no-files-found: ignore

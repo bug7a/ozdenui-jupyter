@@ -1,0 +1,10 @@
+# WHY: the copy of the kit, the stubs and the notebooks are compared with their sources by the tests; with the line
+#      ends of Windows (a checkout there) they would differ
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.otf binary

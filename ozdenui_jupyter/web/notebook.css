@@ -1,0 +1,168 @@
+/* Bismillah */
+
+/*
+
+notebook.css - ozdenui-jupyter v0.1 (OzdenUI: basic.js for Jupyter)
+The look of the view of an app in a cell (notebook.js): the frame of the page with a thin edge, the grip under it, the
+lines the app prints, and the plate over the frame (starting, closed, shown in another output). The colors follow the
+notebook: its own colors where JupyterLab gives them, a light and a dark set elsewhere.
+
+Started Date: November 2026
+Webpage: https://bug7a.github.io/ozdenui-jupyter/
+
+Copyright 2026 Bugra Ozden <bugra.ozden@gmail.com> (https://bug7a.github.io/)
+Licensed under the Apache License, Version 2.0
+SPDX-License-Identifier: Apache-2.0
+
+*/
+
+.ozdenui-jupyter {
+    --ozdenui-edge: rgba(0, 0, 0, 0.14);
+    --ozdenui-ground: #FFFFFF;
+    --ozdenui-quiet-text: #6B7280;
+    --ozdenui-text: #1F2328;
+    --ozdenui-line-ground: #F6F7F9;
+    --ozdenui-error-text: #B42318;
+    --ozdenui-grip: rgba(0, 0, 0, 0.22);
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 2px 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.ozdenui-jupyter.is-dark {
+    --ozdenui-edge: rgba(255, 255, 255, 0.16);
+    --ozdenui-ground: #1C1C1B;
+    --ozdenui-quiet-text: #9CA3AF;
+    --ozdenui-text: #E6E6E6;
+    --ozdenui-line-ground: #232322;
+    --ozdenui-error-text: #FF8A80;
+    --ozdenui-grip: rgba(255, 255, 255, 0.28);
+}
+
+.ozdenui-jupyter *,
+.ozdenui-jupyter *::before,
+.ozdenui-jupyter *::after {
+    box-sizing: border-box;
+}
+
+.ozdenui-jupyter-box {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--ozdenui-edge);
+    border-radius: 8px;
+    background: var(--ozdenui-ground);
+}
+
+.ozdenui-jupyter-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+}
+
+.ozdenui-jupyter.is-resizing .ozdenui-jupyter-frame {
+    pointer-events: none;
+}
+
+.ozdenui-jupyter-plate {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--ozdenui-ground);
+    color: var(--ozdenui-text);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.ozdenui-jupyter-plate.is-shown {
+    display: flex;
+}
+
+.ozdenui-jupyter-plate.is-quiet {
+    background: transparent;
+    color: var(--ozdenui-quiet-text);
+}
+
+.ozdenui-jupyter-grip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 12px;
+    cursor: ns-resize;
+    touch-action: none;
+}
+
+.ozdenui-jupyter-grip-mark {
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--ozdenui-grip);
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.ozdenui-jupyter:hover .ozdenui-jupyter-grip-mark,
+.ozdenui-jupyter.is-resizing .ozdenui-jupyter-grip-mark {
+    opacity: 1;
+}
+
+.ozdenui-jupyter-console {
+    display: none;
+    margin-top: 4px;
+    border: 1px solid var(--ozdenui-edge);
+    border-radius: 8px;
+    background: var(--ozdenui-line-ground);
+    color: var(--ozdenui-text);
+}
+
+.ozdenui-jupyter-console.is-shown {
+    display: block;
+}
+
+.ozdenui-jupyter-console-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 4px 10px;
+    border-bottom: 1px solid var(--ozdenui-edge);
+    color: var(--ozdenui-quiet-text);
+    font-size: 12px;
+}
+
+.ozdenui-jupyter-console-clear {
+    padding: 2px 8px;
+    border: 1px solid var(--ozdenui-edge);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ozdenui-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.ozdenui-jupyter-console-clear:hover {
+    background: var(--ozdenui-edge);
+}
+
+/* WHY two classes: the style of JupyterLab for a pre of an output (no padding) came after this one */
+.ozdenui-jupyter .ozdenui-jupyter-console-lines {
+    max-height: 180px;
+    margin: 0;
+    padding: 6px 10px;
+    overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.ozdenui-jupyter .ozdenui-jupyter-console-lines .is-error {
+    color: var(--ozdenui-error-text);
+}

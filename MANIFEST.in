@@ -1,0 +1,10 @@
+# The source package: the tests, the checks, the example notebooks and the handbook go with it. (The wheel holds only
+# ozdenui_jupyter/.)
+# WHY the handbook: the tests run its programs; a distribution that tests the source package would find none.
+include LICENSE NOTICE README.md make_stubs.py update_from_python.py
+recursive-include examples *.ipynb *.csv *.json *.txt *.png *.jpg
+recursive-include handbook *.md
+recursive-include tests *.py *.js
+recursive-include checks *.py
+recursive-include tools *.py
+global-exclude .DS_Store *.pyc *-checkpoint.ipynb
