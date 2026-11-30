@@ -15,8 +15,9 @@ SmartTable(columns=[{"key": name, "title": name} for name in df.columns], rows=d
 - A row is a dict by the keys of the columns. A key that is not a column (`"id": 7`) goes with the row and comes back
   in `on_select(table, row)`: keep the index of the DataFrame there, and find the whole row again with
   `df.loc[row["id"]]`.
-- **The values are shown as text: format the numbers in Python** (`df["price"].map("{:,.2f}".format)`). A column with
-  `"type": "integer"` sorts as numbers; a formatted number sorts as a text.
+- **A column formats its numbers: `number_format`** (`{"key": "price", "number_format": {"style": "currency",
+  "currency": "USD"}}` shows 1200 as "$1,200.00"), and it still sorts by the number. A number you formatted in Python
+  (`df["price"].map("{:,.2f}".format)`) sorts as a text; other values are shown as text.
 - A value must be a text, a number, `True` / `False` or `None`. A date of pandas is not: write it as a text first
   (`df["day"].dt.strftime("%Y-%m-%d")`), or the line of the table tells you `a Timestamp can not go to the page`.
 - A missing value (`NaN`, and an infinite one) is shown empty. To show something else, fill it first:

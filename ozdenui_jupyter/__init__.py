@@ -41,7 +41,7 @@ from .components import (Accordion, Canvas, ChatView, CheckBox, CodeEditor, Colo
 from .files import FilePicker
 from .objects import Box, Button, Component, GridGroup, HGroup, Icon, Input, Label, VGroup
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "App", "WindowClosed", "every", "after", "call_soon", "run_in_background", "open_file", "save_file", "choose_folder",
     "download",

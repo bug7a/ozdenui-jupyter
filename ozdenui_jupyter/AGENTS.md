@@ -126,8 +126,9 @@ Each is a class of `ozdenui_jupyter`; its state is read from Python (`field.text
   `name = Dialog.prompt("Name:")` (`None`: cancelled), `Dialog.alert(...)`, `Dialog.ask(..., buttons=[...])`.
 - `Toast.success("Saved.")`, `.error()`, `.warning()`, `.info()` never wait.
 - **Data:** a pandas DataFrame goes into a table as `SmartTable(columns=[{"key": c, "title": c} for c in df.columns],
-  rows=df.to_dict("records"))`; numpy arrays and pandas Series go into `GraphBox(values=...)` as they are. The values of
-  a table are shown as text: format the numbers in Python. A row may carry keys that are not columns (`"id": 7`);
+  rows=df.to_dict("records"))`; numpy arrays and pandas Series go into `GraphBox(values=...)` as they are. Numbers stay
+  numbers in the rows; a column formats them: `{"key": "price", "number_format": {"style": "currency", "currency":
+  "USD"}}` (a text you formatted, "$1,200.00", sorts as a text). A row may carry keys that are not columns (`"id": 7`);
   `table.selected_row` and `on_select(table, row)` give them back.
 - A picture (`Icon(picture=)`, `ImageView`) takes a path, bytes, a Pillow image or a matplotlib figure
   (`view.set_image(fig)` draws a new plot in place; `plt.close(fig)` after it, or the notebook shows it too).

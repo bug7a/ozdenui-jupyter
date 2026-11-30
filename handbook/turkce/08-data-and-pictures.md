@@ -15,8 +15,10 @@ SmartTable(columns=[{"key": name, "title": name} for name in df.columns], rows=d
 - Bir satır, sütunların anahtarlarıyla bir sözlüktür. Bir sütun olmayan bir anahtar (`"id": 7`) satırla birlikte gider
   ve `on_select(table, row)`'da geri gelir: DataFrame'in indeksini orada tutun ve bütün satırı `df.loc[row["id"]]` ile
   yeniden bulun.
-- **Değerler metin olarak gösterilir: sayıları Python'da biçimlendirin** (`df["price"].map("{:,.2f}".format)`).
-  `"type": "integer"` olan bir sütun sayı olarak sıralanır; biçimlendirilmiş bir sayı metin olarak sıralanır.
+- **Bir sütun sayılarını kendisi biçimlendirir: `number_format`** (`{"key": "price", "number_format": {"style":
+  "currency", "currency": "TRY", "locale": "tr-TR"}}` 1200'ü "₺1.200,00" gösterir) ve yine sayıya göre sıralar.
+  Python'da biçimlendirdiğiniz bir sayı (`df["price"].map("{:,.2f}".format)`) metin olarak sıralanır; diğer değerler
+  metin olarak gösterilir.
 - Bir değer bir metin, bir sayı, `True` / `False` ya da `None` olmalıdır. Bir pandas tarihi bunlardan biri değildir:
   onu önce metin olarak yazın (`df["day"].dt.strftime("%Y-%m-%d")`); yoksa tablonun satırı için
   `a Timestamp can not go to the page` hatası yazılır.

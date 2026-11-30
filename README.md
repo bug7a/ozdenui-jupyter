@@ -208,7 +208,8 @@ App(start, size=("100%", 360))
        alt="The app of examples/dataframe.ipynb: a pandas DataFrame in a SmartTable, with a filter and a chosen row">
 </p>
 
-- The values of a table are shown as text: format the numbers in Python. A row may carry keys that are not columns
+- A column of a table formats its numbers with `number_format` (`{"style": "currency", "currency": "USD"}`) and
+  sorts by the number; other values are shown as text. A row may carry keys that are not columns
   (`"id": 7`); `table.selected_row` and `on_select(table, row)` give them back.
 - numpy arrays and pandas Series go into `GraphBox(values=...)` as they are.
 - A picture (`Icon(picture=)`, `ImageView`) takes a path, bytes, a Pillow image or a matplotlib figure:
@@ -338,7 +339,7 @@ dialogs and files, looks, data and pictures, your own component, going further).
 - `measure()`, `ask()`, `evaluate()`, a `Dialog` and the file dialogs work in the functions of the app, not in a cell.
 - A callback that must answer at once can not be a Python function, because the answer comes later: the
   `on_before_click` of a SmartButton, the `validate` of a TagInput, the functions that build the rows of a list
-  (`createItemView`). Format the values of a table in Python; a number of a `GraphBox` takes a format text
+  (`createItemView`). Format the values of a table in Python (its numbers: `number_format`); a number of a `GraphBox` takes a format text
   (`format_value="{:,.0f} TL"`).
 - `set_theme()` makes the page again: the objects start again (a text typed in a field is gone); what the program keeps
   in its own variables stays.
