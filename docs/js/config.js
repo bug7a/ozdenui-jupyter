@@ -33,7 +33,7 @@ const CONFIG = {
 
     // *** THE PACKAGE:
     packageName: "ozdenui-jupyter", // pip install ozdenui-jupyter, import ozdenui_jupyter
-    version: "0.1.0",
+    version: "0.1.1",
     // false until the package is on PyPI: the page says to install from the source (no "pip install" that fails)
     isOnPypi: true,
     pypiURL: "https://pypi.org/project/ozdenui-jupyter/",
