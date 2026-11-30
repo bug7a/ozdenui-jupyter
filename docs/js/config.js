@@ -35,7 +35,7 @@ const CONFIG = {
     packageName: "ozdenui-jupyter", // pip install ozdenui-jupyter, import ozdenui_jupyter
     version: "0.1.0",
     // false until the package is on PyPI: the page says to install from the source (no "pip install" that fails)
-    isOnPypi: false,
+    isOnPypi: true,
     pypiURL: "https://pypi.org/project/ozdenui-jupyter/",
     githubURL: "https://github.com/bug7a/ozdenui-jupyter", // the repository (https://github.com/bug7a/ozdenui-jupyter; "": not opened yet, the GitHub button is hidden)
     pythonVersion: "3.9",
